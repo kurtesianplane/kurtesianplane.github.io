@@ -19,13 +19,13 @@
       "field": "project_001",
       "value": "andarTayo",
       "details": "static React-based commuter hub",
-      "link": "https://github.com/kurtesianplane/andarTayo"
+      "link": "https://andar-tayo.vercel.app/"
     },
     {
       "field": "project_002",
       "value": "copiumMeter",
       "details": "a fun and educational system that recognizes copium, denial, irony, or self-soothing tone in user-generated text",
-      "link": "https://github.com/kurtesianplane/copiumMeter"
+      "link": "https://kurtesianplane.github.io/copiumMeter/"
     },
     {
       "field": "project_003",
