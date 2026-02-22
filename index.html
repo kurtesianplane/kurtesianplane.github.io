@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index of /portfolio</title>
+  <style>
+    body {
+      background: #fff;
+      color: #222;
+      font-family: monospace;
+      font-size: 13px;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+    h1 {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 10px 16px 4px;
+      margin: 0;
+    }
+    hr { border: none; border-top: 1px solid #ccc; margin: 0; }
+    #listing {
+      padding: 8px 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    #info {
+      padding: 8px 16px 24px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    a { color: #00e; }
+    a:visited { color: #551a8b; }
+    .m  { color: #888; }
+    .g  { color: #070; cursor: pointer; }
+    .wip { color: #197; }
+    .pln { color: #36b; }
+
+    body.dark            { background: #1a1a1a; color: #ddd; }
+    body.dark hr         { border-top-color: #444; }
+    body.dark a          { color: #7af; }
+    body.dark a:visited  { color: #c9f; }
+    body.dark .m         { color: #777; }
+    body.dark .g         { color: #5b5; }
+    body.dark .wip       { color: #5c8; }
+    body.dark .pln       { color: #69c; }
+  </style>
+</head>
+<body>
+  <h1 id="heading"></h1>
+  <hr>
+  <div id="listing"></div>
+  <hr>
+  <div id="info"></div>
+
+  <script>
+    let data = null;
+
+    const FALLBACK = {
+      name: 'kurt christian ocampo',
+      intro: 'aspiring AI and security engineer',
+      last_updated: '2026-02-23 03:07:32',
+      uptime: '99.9%'
+    };
+
+    const ENTRIES = [
+      { name: 'home',               dir: true,  date: '2026-02-23 03:07', size: '-' },
+      { name: 'about',              dir: true,  date: '2026-02-23 03:07', size: '-' },
+      { name: 'projects',           dir: true,  date: '2026-02-23 03:07', size: '-' },
+      { name: 'skills',             dir: true,  date: '2026-02-23 03:07', size: '-' },
+      { name: 'contact',            dir: true,  date: '2026-02-23 03:07', size: '-' },
+      { name: 'portfolio_data.txt', dir: false, date: '2026-02-23 03:07', size: '2.1K' },
+      { name: 'portfolio.js',       dir: false, date: '2026-02-23 03:07', size: '3.2K' },
+      { name: 'index.html',         dir: false, date: '2026-02-23 03:07', size: '6.5K' }
+    ];
+
+    /* ── helpers ─────────────────────────────────────── */
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+                      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function pad(s, n) { return s + ' '.repeat(Math.max(0, n - s.length)); }
+
+    function setPage(path, listingHTML, infoHTML) {
+      document.getElementById('heading').textContent = 'Index of ' + path;
+      document.title = 'Index of ' + path;
+      document.getElementById('listing').innerHTML = listingHTML;
+      document.getElementById('info').innerHTML = infoHTML;
+    }
+
+    const themeLink = `<a href="#" data-action="theme" class="g">[toggle_theme]</a>`;
+
+    /* ── views ───────────────────────────────────────── */
+
+    function renderDirectory() {
+      const home = data ? data.home : FALLBACK;
+      let L = '<a href="#">../</a>\n';
+      ENTRIES.forEach(e => {
+        const name = e.dir ? e.name + '/' : e.name;
+        const gap  = ' '.repeat(Math.max(1, 28 - name.length));
+        const meta = pad(e.date, 22) + e.size;
+        L += e.dir && data
+          ? `<a href="#" data-to="${e.name}">${esc(name)}</a>${gap}${meta}\n`
+          : `${esc(name)}${gap}${meta}\n`;
+      });
+
+      let I = `&gt; hello! i am <b>${esc(home.name)}</b>, ${esc(home.intro)}.\n`;
+      I += `<span class="m">last_updated: ${esc(home.last_updated)}`;
+      if (home.uptime) I += ` | uptime: ${esc(home.uptime)}`;
+      I += `</span>\n`;
+      if (!data) I += `<span class="m">(portfolio_data.txt not loaded — showing fallback)</span>\n`;
+      I += '\n' + themeLink;
+
+      setPage('/portfolio', L, I);
+    }
+
+    function renderHome() {
+      const h = data.home;
+      let L = `<a href="#" data-to="index">../</a>\n\n`;
+      L += `&gt; ${esc(h.hello)}\n\n`;
+      L += `i am <b>${esc(h.name)}</b>,\n`;
+      L += `${esc(h.intro)}.\n\n`;
+      L += `<span class="m">${pad('last_updated:', 18)}${esc(h.last_updated)}\n`;
+      L += `${pad('records_total:', 18)}${h.records_total}\n`;
+      L += `${pad('uptime:', 18)}${esc(h.uptime)}</span>\n`;
+      setPage('/portfolio/home', L, themeLink);
+    }
+
+    function renderSection(section) {
+      const items = data[section];
+      let L = `<a href="#" data-to="index">../</a>\n\n`;
+
+      if (section === 'projects') {
+        items.forEach((item, i) => {
+          let tag = '';
+          if (item.status === 'in progress') tag = `  <span class="wip">[in progress]</span>`;
+          else if (item.status === 'planned') tag = `  <span class="pln">[planned]</span>`;
+          L += `${String(i + 1).padStart(3, '0')}  <b>${esc(item.value)}</b>${tag}\n`;
+          if (item.details) L += `     <span class="m">${esc(item.details)}</span>\n`;
+          if (item.link)    L += `     <a href="${esc(item.link)}" target="_blank">${esc(item.link)}</a>\n`;
+          L += '\n';
+        });
+      } else {
+        items.forEach(item => {
+          const val = item.link
+            ? `<a href="${esc(item.link)}" target="_blank">${esc(item.value)}</a>`
+            : esc(item.value);
+          L += `${pad(esc(item.field), 16)}${val}\n`;
+        });
+        L += '\n';
+      }
+
+      L += `<span class="m">(${items.length} records)</span>\n`;
+      setPage(`/portfolio/${section}`, L, themeLink);
+    }
+
+    /* ── navigation & theme ──────────────────────────── */
+
+    function navigate(to) {
+      if (to === 'index') return renderDirectory();
+      if (!data) return;
+      if (to === 'home')  return renderHome();
+      if (data[to])       return renderSection(to);
+    }
+
+    document.addEventListener('click', function (ev) {
+      const a = ev.target.closest('a');
+      if (!a) return;
+      if (a.dataset.to)                { ev.preventDefault(); navigate(a.dataset.to); }
+      else if (a.dataset.action === 'theme') { ev.preventDefault(); document.body.classList.toggle('dark'); }
+    });
+
+    /* ── init: fetch portfolio_data.txt ──────────────── */
+
+    (async function () {
+      try {
+        const res = await fetch('portfolio_data.txt');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+      } catch (err) {
+        console.warn('Could not load portfolio_data.txt:', err);
+        data = null;
+      }
+      renderDirectory();
+    })();
+  </script>
+</body>
+</html>

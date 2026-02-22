@@ -1,0 +1,55 @@
+{
+  "home": {
+    "hello": "hello!",
+    "name": "kurt christian ocampo",
+    "intro": "aspiring AI and security engineer",
+    "last_updated": "2026-02-21 14:07:32",
+    "records_total": 20,
+    "uptime": "99.9%"
+  },
+  "about": [
+    {"field": "name",       "value": "kurt christian ocampo"},
+    {"field": "role",       "value": "-"},
+    {"field": "location",   "value": "manila, PH"},
+    {"field": "experience", "value": "machine learning, infosec, agile dev, incident response"},
+    {"field": "status",     "value": "student --> intern"}
+  ],
+  "projects": [
+    {
+      "field": "project_001",
+      "value": "andarTayo",
+      "details": "static React-based commuter hub",
+      "link": "https://github.com/kurtesianplane/andarTayo"
+    },
+    {
+      "field": "project_002",
+      "value": "copiumMeter",
+      "details": "a fun and educational system that recognizes copium, denial, irony, or self-soothing tone in user-generated text",
+      "link": "https://github.com/kurtesianplane/copiumMeter"
+    },
+    {
+      "field": "project_003",
+      "value": "unnamed: banking fraud sandbox",
+      "status": "in progress"
+    },
+    {
+      "field": "project_004",
+      "value": "unnamed: sentiment analysis for online trolls",
+      "status": "planned"
+    }
+  ],
+  "skills": [
+    {"field": "languages", "value": "C, C++, python, java, ruby"},
+    {"field": "frontend",  "value": "react, tailwind"},
+    {"field": "backend",   "value": "node.js, express, pyTorch, huggingface"},
+    {"field": "databases", "value": "mongoDB, mySQL, SQLite, excel/csv"},
+    {"field": "devops",    "value": "jira, azure, jenkins, git"},
+    {"field": "tools",     "value": "nmap, kali, wireshark, metasploit"},
+    {"field": "os",     "value": "linux, windows, mac"}
+  ],
+  "contact": [
+    {"field": "email",    "value": "axiordiom@gmail.com",       "link": "mailto:axiordiom@example.com"},
+    {"field": "github",   "value": "github.com/kurtesianplane",     "link": "https://github.com/kurtesianplane"},
+    {"field": "linkedin", "value": "linkedin.com/in/kurtchristianocampo", "link": "https://www.linkedin.com/in/kurtchristianocampo/"}
+  ]
+}
