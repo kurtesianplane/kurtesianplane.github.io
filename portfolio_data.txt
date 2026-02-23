@@ -29,8 +29,9 @@
     },
     {
       "field": "project_003",
-      "value": "unnamed: banking fraud sandbox",
-      "status": "in progress"
+      "value": "sentinel: banking fraud sandbox",
+      "details": "a banking fraud simulation dashboard with modules for detection, defense, compliance, and attack visualization",
+      "link": "https://sentinelsim.vercel.app/"
     },
     {
       "field": "project_004",
